@@ -51,8 +51,11 @@ public class CropHandlerUtils {
         if (crop instanceof CactusBlock) return 1;
         if (crop instanceof SugarCaneBlock) return 1;
 
-        SunriseGardening.LOGGER.warn("Missing actual age for: " + crop.getDescriptionId() + "! Ask Chakyl for compat!");
-        return 1;
+        if (state.is(SunriseTags.SUNRISE_CROP)) {
+            SunriseGardening.LOGGER.warn("Missing actual match age for: " + crop.getDescriptionId() + "! Ask Chakyl for compat!");
+            return 1;
+        }
+        return 0;
     }
 
 
@@ -86,8 +89,11 @@ public class CropHandlerUtils {
                 return 15;
             }
         }
-        SunriseGardening.LOGGER.warn("Missing actual age for: " + crop.getDescriptionId() + "! Ask Chakyl for compat!");
-        return 1;
+        if (state.is(SunriseTags.SUNRISE_CROP)) {
+            SunriseGardening.LOGGER.warn("Missing actual age for: " + crop.getDescriptionId() + "! Ask Chakyl for compat!");
+            return 1;
+        }
+        return 0;
     }
 
     public static void placeStemFruit(ServerLevel level, BlockPos pos, Block stemBlock, Block block) {

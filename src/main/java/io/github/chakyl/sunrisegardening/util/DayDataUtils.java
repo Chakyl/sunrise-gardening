@@ -53,17 +53,19 @@ public class DayDataUtils {
     }
 
     public static int getCalculatedAge(DayData dayData, int maxAge, int totalGrowTime) {
+        if (maxAge == 0) return 0;
         return Math.max(0, Math.min(maxAge, (int) ((dayData.totalDaysGrown * (long) maxAge) / totalGrowTime)));
     }
 
     // Makes the chunk attachment data reflect the blockstate age of the crop
     public static void syncDayData(ServerLevel level, BlockPos farmlandPos, BlockState cropBlockState) {
+        if (farmlandPos == null) return;
         BlockState farmland = level.getBlockState(farmlandPos);
         DayData dayData = getOrCreateDayData(level, farmlandPos);
         int totalGrowTime = getTotalGrowTime(cropBlockState, farmland);
         int maxAge = getMaxAgeFromAnyCrop(cropBlockState);
         int currentAge = getAgeFromAnyCrop(level, farmlandPos.above(), cropBlockState);
-        if (currentAge != getCalculatedAge(dayData, maxAge, totalGrowTime)) {
+        if (maxAge > 0 && currentAge != getCalculatedAge(dayData, maxAge, totalGrowTime)) {
             dayData.totalDaysGrown = Math.max(0, (currentAge * totalGrowTime + maxAge - 1) / maxAge);
         }
         if (dayData.totalDaysGrown < 0) dayData.totalDaysGrown = 0;
