@@ -1,7 +1,6 @@
 package io.github.chakyl.sunrisegardening.util.compat;
 
 import com.baisylia.culturaldelights.block.custom.CornBlock;
-import com.baisylia.culturaldelights.block.custom.CornUpperBlock;
 import com.github.ysbbbbbb.kaleidoscopecookery.block.crop.RiceCropBlock;
 import com.rosemods.windswept.common.block.WildBerryBushBlock;
 import io.github.chakyl.sunrisegardening.SunriseGardening;
@@ -32,14 +31,6 @@ public class ModGrowthCompat {
 
     public static void growFarmersDelightRice(ServerLevel level, int doubledAge,BlockPos pos) {
         DoubleTallCompat.growDoubleCrop(level, ModBlocks.RICE_CROP_PANICLES.get().defaultBlockState(), doubledAge,  RiceBlock.AGE, RicePaniclesBlock.RICE_AGE, 3, pos);
-    }
-
-    public static int getCDCornAge(Level level, BlockPos pos, BlockState state, boolean isBottom) {
-        return DoubleTallCompat.getDoubleCropAge(level, pos, state, isBottom, CornBlock.AGE, CornUpperBlock.CORN_AGE);
-    }
-
-    public static void growCulturalDelightCorn(ServerLevel level, int doubledAge,  BlockPos pos) {
-        DoubleTallCompat.growDoubleCrop(level, com.baisylia.culturaldelights.block.ModBlocks.CORN_UPPER.get().defaultBlockState(), doubledAge, CornBlock.AGE, CornUpperBlock.CORN_AGE, 3, pos);
     }
 
     public static void growKaleidoscopeRice(ServerLevel level, int totalGrowTime, Block pRiceBlock, BlockPos pos) {

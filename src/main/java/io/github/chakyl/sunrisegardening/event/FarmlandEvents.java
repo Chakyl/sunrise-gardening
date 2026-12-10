@@ -3,6 +3,7 @@ package io.github.chakyl.sunrisegardening.event;
 import cool.bot.botslib.tag.DewDropBlockTags;
 import cool.bot.botslib.util.Util;
 import io.github.chakyl.sunrisegardening.SunriseGardening;
+import io.github.chakyl.sunrisegardening.modevents.SoilTilledEvent;
 import io.github.chakyl.sunrisegardening.registry.DataMapRegistry;
 import io.github.chakyl.sunrisegardening.registry.SunriseRegistry;
 import io.github.chakyl.sunrisegardening.registry.SunriseTags;
@@ -33,6 +34,7 @@ import net.minecraft.world.phys.HitResult;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.entity.ProjectileImpactEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 
@@ -53,7 +55,8 @@ public class FarmlandEvents {
     }
 
     private static void hoeBlocks(PlayerInteractEvent.RightClickBlock event, ItemStack stack, Level level, BlockPos pos, Player player, TagKey<Block> blockTag, BlockState outputState) {
-        if (stack.getItem() instanceof HoeItem && level.getBlockState(pos).is(blockTag)) {
+        BlockState currentState = level.getBlockState(pos);
+        if (stack.getItem() instanceof HoeItem && currentState.is(blockTag)) {
             if (player.getCooldowns().isOnCooldown(stack.getItem())) return;
             if (!level.isClientSide) {
                 level.setBlock(pos, outputState, 3);
@@ -72,6 +75,7 @@ public class FarmlandEvents {
                 if (player instanceof ServerPlayer serverPlayer) {
                     stack.hurtAndBreak(durability, serverPlayer, LivingEntity.getSlotForHand(event.getHand()));
                 }
+                NeoForge.EVENT_BUS.post(new SoilTilledEvent(player, currentState));
                 level.playSound(null, pos, SoundEvents.HOE_TILL, SoundSource.BLOCKS, 1.0F, 1.0F);
             }
             event.setCancellationResult(InteractionResult.sidedSuccess(level.isClientSide()));

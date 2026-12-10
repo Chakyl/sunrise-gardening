@@ -178,9 +178,9 @@ dependencies {
     implementation "curse.maven:vintage-delight-kots-1569514:8615495"
     // Supplementaries - 1.21.1-3.9.6 | Moonlight lib - 1.21.1-3.5.2
     implementation "curse.maven:supplementaries-412082:8767861"
-    implementation "curse.maven:selene-499980:8749776"
+    implementation "curse.maven:selene-499980:10089577"
     // Cultural Delights - 0.17.8
-    implementation "curse.maven:cultural-delights-574622:8126191"
+    implementation "curse.maven:cultural-delights-574622:9451798"
     // Windswept - 1.21.1-4.0.2 | Blueprint - 1.21.1 - 8.1.1
     implementation "curse.maven:windsweptmod-636321:8726892"
     implementation "curse.maven:blueprint-382216:8397829"
