@@ -82,7 +82,7 @@
   "jade.sunrisegardening.crop_info_mature": "성장: %s",
   "jade.sunrisegardening.crop_growth.stop": "자랄 수 없음",
   "jade.sunrisegardening.crop_growth.need_farmland": "경작지 필요",
-  "jade.sunrisegardening.crop_growth.need_tilled_sand": "경작된 모래 필요",
+  "jade.sunrisegardening.crop_growth.need_tilled_sand": "모래 경작지 필요",
   "jade.sunrisegardening.crop_growth.need_watered_farmland": "물에 잠긴 경작지 필요",
 
   "messages.sunrisegardening.chunk_data_renderer.not_found": "이 청크에서 성장 데이터를 찾을 수 없습니다.",
