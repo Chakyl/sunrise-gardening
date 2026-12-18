@@ -55,7 +55,7 @@
   "tooltip.always.sunrisegardening.greenhouse_glass_slab.0": "<ltlangkey>tooltip_util.sunrisegardening.greenhouse_glass</ltlangkey>",
   "tooltip.always.sunrisegardening.greenhouse_glass_pane.0": "<ltlangkey>tooltip_util.sunrisegardening.greenhouse_glass</ltlangkey>",
 
-  "tooltip_util.sunrisegardening.sprinkler": "오전 6시에 작물이 마르기 전에 물을 줍니다",
+  "tooltip_util.sunrisegardening.sprinkler": "아침 6시에 작물이 마르기 전에 물을 줍니다",
   "tooltip_util.sunrisegardening.sprinkler_stick": "장식용으로 막대기를 끼울 수 있습니다",
 
   "tooltip.always.sunrisegardening.iron_sprinkler.0": "<ltlangkey>tooltip_util.sunrisegardening.sprinkler</ltlangkey>",
