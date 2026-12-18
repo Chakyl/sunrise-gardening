@@ -48,7 +48,7 @@
   "tooltip.always.sunrisegardening.garden_pot.0": "계절에 상관없이 실내에서 작물을 키울 수 있습니다. 스프링클러로 물을 줄 수 없습니다",
   "tooltip.always.sunrisegardening.garden_pot.1": "디럭스 보습 비료를 사용할 수 있고 사슬 또는 밧줄에 매달 수 있습니다",
 
-  "tooltip_util.sunrisegardening.greenhouse_glass": "16블록 이내에서 아래에 있는 첫 번째 작물을 계절에 상관없이 키워 줍니다",
+  "tooltip_util.sunrisegardening.greenhouse_glass": "수직 아래 16블록 이내에 있는 작물을 계절에 상관없이 자랄 수 있도록 합니다\n흙을 통과하지 않습니다",
 
   "tooltip.always.sunrisegardening.greenhouse_glass.0": "<ltlangkey>tooltip_util.sunrisegardening.greenhouse_glass</ltlangkey>",
   "tooltip.always.sunrisegardening.greenhouse_glass_stairs.0": "<ltlangkey>tooltip_util.sunrisegardening.greenhouse_glass</ltlangkey>",
