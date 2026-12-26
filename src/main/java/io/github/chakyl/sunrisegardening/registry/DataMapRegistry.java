@@ -1,6 +1,7 @@
 package io.github.chakyl.sunrisegardening.registry;
 
 import com.mojang.serialization.Codec;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.biome.Biome;
@@ -21,7 +22,6 @@ public class DataMapRegistry {
             Registries.BLOCK,
             Codec.INT
     ).build();
-
     public static final DataMapType<Block, Integer> SPRINKLER_SIZE = DataMapType.builder(
             loc("sprinkler_size"),
             Registries.BLOCK,
@@ -38,6 +38,12 @@ public class DataMapRegistry {
             loc("hoe_aoe_style"),
             Registries.ITEM,
             Codec.INT
+    ).build();
+
+    public static final DataMapType<Item, Block> CROP_BLOCK_SEED_MAP = DataMapType.builder(
+            loc("crop_block_seed_map"),
+            Registries.ITEM,
+            BuiltInRegistries.BLOCK.byNameCodec()
     ).build();
 
     public static final DataMapType<Biome, String> PERMANENT_SEASON_BIOMES = DataMapType.builder(

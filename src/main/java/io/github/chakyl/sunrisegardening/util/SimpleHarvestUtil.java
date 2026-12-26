@@ -3,6 +3,7 @@ package io.github.chakyl.sunrisegardening.util;
 import io.github.chakyl.sunrisegardening.dataattachments.DayData;
 import io.github.chakyl.sunrisegardening.registry.DataMapRegistry;
 import io.github.chakyl.sunrisegardening.registry.SunriseTags;
+import net.mehvahdjukaar.supplementaries.common.block.blocks.FlaxBlock;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
@@ -14,8 +15,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.level.block.state.properties.Property;
 
-import static io.github.chakyl.sunrisegardening.util.CropHandlerUtils.getMaxAgeFromAnyCrop;
-import static io.github.chakyl.sunrisegardening.util.CropHandlerUtils.getSoilPos;
+import static io.github.chakyl.sunrisegardening.util.CropHandlerUtils.*;
 import static io.github.chakyl.sunrisegardening.util.DayDataUtils.*;
 
 public class SimpleHarvestUtil {
@@ -44,7 +44,11 @@ public class SimpleHarvestUtil {
             dayData.totalDaysGrown = age;
             int calculatedAge = getCalculatedAge(dayData, getMaxAgeFromAnyCrop(blockState), getTotalGrowTime(blockState, level.getBlockState(soilPos)));
             if (ageProperty != null) {
-                return blockState.setValue(ageProperty, Math.min(calculatedAge, cropBlock.getMaxAge()));
+                int resolvedAge = Math.min(calculatedAge, cropBlock.getMaxAge());
+                if (cropBlock instanceof FlaxBlock flaxBlock)  {
+                    flaxBlock.growCropBy(level, pos, blockState, resolvedAge);
+                }
+                return blockState.setValue(ageProperty, resolvedAge);
             }
         }
         return blockState;

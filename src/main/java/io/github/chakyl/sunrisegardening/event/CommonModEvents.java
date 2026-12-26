@@ -40,6 +40,7 @@ public class CommonModEvents {
         event.register(SPRINKLER_SIZE);
 
         event.register(HOE_AOE_STYLE);
+        event.register(CROP_BLOCK_SEED_MAP);
 
         event.register(PERMANENT_SEASON_BIOMES);
     }
