@@ -133,7 +133,8 @@ public class CropHandlerUtils {
     private static void handleCropBlock(ServerLevel level, DayData dayData, int totalGrowTime, BlockState crop, BlockPos cropPos, CropBlock cropBlock, Block aboveBlock) {
 
         if (SunriseGardening.SUPPLEMENTARIES_INSTALLED && cropBlock instanceof FlaxBlock flaxBlock) {
-            flaxBlock.growCropBy(level, cropPos, crop, getCalculatedAge(dayData, cropBlock.getMaxAge(), totalGrowTime));
+            int growthAmount = getAgeFromAnyCrop(level, cropPos, crop) - getCalculatedAge(dayData, cropBlock.getMaxAge(), totalGrowTime);
+            flaxBlock.growCropBy(level, cropPos, crop, Math.max(1, growthAmount));
         }
         // TODO: Haunted Harvest
 //        else if (SunriseGardening.HAUNTED_HARVEST_INSTALLED && cropBlock instanceof CornBaseBlock cornBaseBlock) {

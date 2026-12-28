@@ -90,11 +90,9 @@ public class FarmlandEvents {
             return;
         }
 
-        if (event.getProjectile() instanceof ThrownPotion) {
-            ThrownPotion potion = ((ThrownPotion) event.getProjectile());
-            Optional<Holder<Potion>> contents = potion.getItem().getOrDefault(DataComponents.POTION_CONTENTS, PotionContents.EMPTY).potion();
-            Potion type = contents.map(Holder::value).orElseGet(Potions.WATER::value);
-            if (type.getEffects().isEmpty() || type == Potions.WATER) {
+        if (event.getProjectile() instanceof ThrownPotion potion) {
+            PotionContents contents = potion.getItem().getOrDefault(DataComponents.POTION_CONTENTS, PotionContents.EMPTY);
+            if (contents.is(Potions.WATER)) {
                 if (event.getRayTraceResult().getType() == HitResult.Type.BLOCK) {
                     Level level = (event.getProjectile().getOwner().level());
                     if (level.isClientSide()) {
@@ -150,9 +148,8 @@ public class FarmlandEvents {
                 player.setItemInHand(event.getHand(), new ItemStack(Items.BUCKET));
             }
         } else if (SunriseGardening.CONFIG.bottleWatering.get() && stack.is(Items.POTION)) {
-            Optional<Holder<Potion>> contents = stack.getOrDefault(DataComponents.POTION_CONTENTS, PotionContents.EMPTY).potion();
-            Potion type = contents.map(Holder::value).orElseGet(Potions.WATER::value);
-            if (type.getEffects().isEmpty() || type == Potions.WATER) {
+            PotionContents contents = stack.getOrDefault(DataComponents.POTION_CONTENTS, PotionContents.EMPTY);
+            if (contents.is(Potions.WATER)) {
                 if (!player.isCreative()) {
                     player.setItemInHand(event.getHand(), new ItemStack(Items.GLASS_BOTTLE));
                 }
@@ -163,27 +160,5 @@ public class FarmlandEvents {
         Util.setMoist(level, pos);
 
     }
-
-//
-//    @SubscribeEvent
-//    public static void interactSandEvent(PlayerInteractEvent event) {
-//
-//        Level level = event.getLevel();
-//        BlockPos pos = event.getPos();
-//        BlockState state = level.getBlockState(pos);
-//        Player player = event.getEntity();
-//        ItemStack stack = player.getItemInHand(event.getHand());
-//
-//        if (state.is(Blocks.SAND) && stack.getItem() instanceof HoeItem) {
-//            level.setBlockAndUpdate(pos, ModElements.TILLED_SAND.get().defaultBlockState());
-//            level.playSound(player, pos, SoundEvents.HOE_TILL, SoundSource.BLOCKS, 1.0F, 1.0F);
-//            player.swing(event.getHand());
-//            if (event.getLevel().isClientSide) {
-//                player.getItemInHand(event.getHand()).hurtAndBreak(1, player, (pPlayer) -> pPlayer.broadcastBreakEvent(event.getHand()));
-//            }
-//
-//        }
-//
-//    }
 
 }

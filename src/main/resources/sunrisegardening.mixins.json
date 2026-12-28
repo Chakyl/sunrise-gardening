@@ -6,6 +6,7 @@
   "mixins": [
     "GearoBerryBushBlockHarvestMixin",
     "HoeHarvestingModuleGetRangeMixin",
+    "NMLTillingEventMixin",
     "RandomTickMixin",
     "SimpleHarvestModuleMixin",
     "SweetBerryBushHarvestMixin",

@@ -196,6 +196,9 @@ dependencies {
     implementation "curse.maven:haunted-harvest-541753:8594354"
     // Kaleidoscope Mods - 1.4.1
     implementation "curse.maven:kaleidoscope-cookery-1309203:8266772"
+    // No Mans Land
+    implementation "curse.maven:no-mans-land-538493:8359457"
+    implementation "curse.maven:biolith-852512:8435635"
 
     implementation "maven.modrinth:libtooltips:3.0-NEOFORGE-1.21.1"
     // For more info:

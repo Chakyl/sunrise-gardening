@@ -10,12 +10,17 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.LevelChunk;
 import net.minecraft.world.level.material.Fluids;
+import net.neoforged.neoforge.common.ItemAbilities;
+import net.neoforged.neoforge.common.ItemAbility;
+import org.jetbrains.annotations.Nullable;
 
 import static io.github.chakyl.sunrisegardening.blocks.GardenPotBlock.DELUXE;
 import static io.github.chakyl.sunrisegardening.util.CropHandlerUtils.isNearSprinkler;
@@ -88,6 +93,22 @@ public class TilledSoilBlock extends FarmBlock {
                 Util.setDry(level, pos);
             }
         }
+    }
+
+    @Nullable
+    @Override
+    public BlockState getToolModifiedState(BlockState state, UseOnContext context, ItemAbility toolAbility, boolean simulate) {
+        ItemStack itemStack = context.getItemInHand();
+
+        if (!itemStack.canPerformAction(toolAbility)) {
+            return null;
+        }
+
+        if (ItemAbilities.SHOVEL_FLATTEN.equals(toolAbility) && SunriseGardening.CONFIG.shovelReverting.getAsBoolean()) {
+            return Blocks.DIRT.defaultBlockState();
+        }
+
+        return super.getToolModifiedState(state, context, toolAbility, simulate);
     }
 
     @Override
